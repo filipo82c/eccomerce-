@@ -1,0 +1,486 @@
+/* para que el padding y border no arruinen el tamaño de los elementos */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* el body tiene un ancho máximo de celular, centrado en pantalla */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F0F0F5;
+    color: #1A1A2E;
+    max-width: 390px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 90px; /* espacio para que el nav no tape el contenido */
+}
+
+/* la barrita de arriba del celular con la hora y los iconos */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* los iconos de señal, wifi y batería van en fila */
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-icons img {
+    width: 16px;
+    height: 16px;
+}
+
+/* el header tiene el saludo y el buscador */
+header {
+    padding: 12px 20px 10px;
+    background-color: #F0F0F5;
+}
+
+/* foto de perfil y nombre van uno al lado del otro */
+.profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.text-container h6 {
+    font-size: 13px;
+    font-weight: 400;
+    color: #888;
+}
+
+.text-container h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin-top: 2px;
+}
+
+/* foto de perfil redonda */
+.profile-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+/* buscador e icono de filtro van en la misma fila */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+/* caja blanca del input de búsqueda */
+.search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #E8E8EE;
+}
+
+.search-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+}
+
+/* quitamos el borde feo del input por defecto */
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #1A1A2E;
+    background: transparent;
+    width: 100%;
+}
+
+.search-bar input::placeholder {
+    color: #aaa;
+}
+
+/* botón negro de filtros al lado del buscador */
+.filter-btn {
+    width: 46px;
+    height: 46px;
+    background: #1A1A2E;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* el icono del filtro se pone blanco con este truco */
+.filter-btn img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* fila de categorías con scroll horizontal por si no caben */
+.categorias {
+    padding: 12px 20px;
+}
+
+.categorias ul {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none; /* escondemos la barra de scroll */
+}
+
+.categorias ul::-webkit-scrollbar {
+    display: none;
+}
+
+/* cada categoría es una pastilla con borde */
+.categorias li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #E0E0E8;
+    background: #ffffff;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* iconos de categoría en negro */
+.categorias li img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0);
+}
+
+.categorias li a {
+    text-decoration: none;
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* la categoría seleccionada se pone negra */
+.categorias li.active {
+    background: #1A1A2E;
+    border-color: #1A1A2E;
+}
+
+.categorias li.active a {
+    color: #ffffff;
+}
+
+/* el icono de la categoría activa se pone blanco */
+.categorias li.active img {
+    filter: brightness(0) invert(1);
+}
+
+/* grid de 2 columnas para los productos */
+.productos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 8px 20px 20px;
+}
+
+/* cada tarjeta tiene sombra suave y esquinas redondeadas */
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* efecto hover: se levanta un poquito */
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* necesitamos position relative para poner el corazón encima */
+.card-img-wrap {
+    position: relative;
+}
+
+/* la imagen ocupa todo el ancho con proporción 3:4 */
+.productos-img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+/* botón de favorito flotando encima de la imagen */
+.fav-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fav-btn span {
+    color: white;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* icono del corazón en blanco */
+.fav-btn img {
+    width: 14px;
+    height: 14px;
+    filter: brightness(0) invert(1);
+}
+
+.fav-btn.active {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* corazón activo también blanco */
+.fav-btn.active img {
+    width: 14px;
+    height: 14px;
+    filter: brightness(0) invert(1);
+}
+
+.product-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 10px 2px;
+    color: #1A1A2E;
+}
+
+.product-card h6 {
+    font-size: 11px;
+    font-weight: 400;
+    color: #888;
+    padding: 0 10px 6px;
+}
+
+/* precio y estrella van en la misma fila separados */
+.precio-calificacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    padding: 0 10px 12px;
+}
+
+.precio-calificacion li:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1A1A2E;
+}
+
+.precio-calificacion li:last-child {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+}
+
+.star-icon {
+    width: 13px;
+    height: 13px;
+}
+
+/* nav fijo abajo con forma de píldora */
+.bottom-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(390px - 40px);
+    background: #111111;
+    border-radius: 999px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+.nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.2s;
+}
+
+/* iconos del nav en blanco semitransparente */
+.nav-btn img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+    opacity: 0.5;
+}
+
+/* el botón activo tiene fondo blanco suave */
+.nav-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-btn.active img {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+/* puntito rojo del carrito */
+.nav-badge {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    background: #FF4D6D;
+    border-radius: 50%;
+    border: 1.5px solid #111111;
+}
+
+/* los links de productos no tienen decoración */
+.product-link {
+    text-decoration: none;
+    color: inherit;
+}
+/* ══════════════════════════════════════
+   RESPONSIVE — TABLET (768px+)
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+    body {
+        max-width: 768px;
+        padding-bottom: 40px;
+    }
+
+    .status-bar {
+        display: none; /* en tablet/pc no se muestra la barra del celular */
+    }
+
+    .text-container h5 {
+        font-size: 22px;
+    }
+
+    .productos {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 columnas en tablet */
+        gap: 20px;
+        padding: 12px 30px 30px;
+    }
+
+    .bottom-nav {
+        width: calc(768px - 80px);
+    }
+
+    header {
+        padding: 20px 30px 16px;
+    }
+
+    .categorias {
+        padding: 12px 30px;
+    }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — PC (1024px+)
+══════════════════════════════════════ */
+@media (min-width: 1024px) {
+    body {
+        max-width: 1200px;
+        padding-bottom: 40px;
+        background-color: #ffffff;
+    }
+
+    .status-bar {
+        display: none;
+    }
+
+    header {
+        padding: 30px 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .profile {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .search {
+        flex: 1;
+        max-width: 500px;
+        margin-bottom: 0;
+    }
+
+    .text-container h5 {
+        font-size: 24px;
+    }
+
+    .categorias {
+        padding: 20px 40px;
+    }
+
+    .productos {
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas en PC */
+        gap: 24px;
+        padding: 12px 40px 40px;
+    }
+
+    .bottom-nav {
+        width: calc(1200px - 80px);
+        max-width: 1120px;
+    }
+
+    .product-card h4 {
+        font-size: 15px;
+    }
+
+    .product-card h6 {
+        font-size: 13px;
+    }
+
+    .precio-calificacion li:first-child {
+        font-size: 16px;
+    }
+}

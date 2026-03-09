@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+        <img src="storage/img/Mobile_Signal.png" alt="señal">
+        <img src="storage/img/Wifi.png" alt="wifi">
+        <img src="storage/img/Battery.png" alt="batería">
+    </div>
+</div>
+<header>
+    <section class="profile">
+        <section class="text-container">
+            <h6>Hello, Welcome 👋</h6>
+            <h5>Albert Stevano</h5>
+        </section>
+        <img 
+            src="storage/img/perfil.jpeg"
+            alt="foto de perfil del usuario"
+            class="profile-img">
+    </section>
+
+    <section class="search">
+        <div class="search-bar">
+            <img src="storage/img/BusquedaIcon.png" alt="buscar" class="search-icon">
+            <input type="search" placeholder="Search clothes...">
+        </div>
+        <button class="filter-btn">
+            <img src="storage/img/SettingsIcon.png" alt="filtros">
+        </button>
+    </section>
+</header>
+
+<section class="categorias">
+    <ul>
+        <li class="active">
+            <img src="storage/img/CategoriaIcon.png" alt="">
+            <a href="#">All Items</a>
+        </li>
+        <li>
+            <img src="storage/img/VestidoIcon.png" alt="">
+            <a href="#">Dress</a>
+        </li>
+        <li>
+            <img src="storage/img/CamisaIcon.png" alt="">
+            <a href="#">T-Shirt</a>
+        </li>
+        <li>
+            <img src="storage/img/JeansIcon.png" alt="">
+        </li>
+    </ul>
+</section>
+
+<section class="productos">
+
+    <article class="product-card">
+        <div class="card-img-wrap">
+            <img 
+                src="storage/img/LibraryProduct1.png"
+                alt="chica con ropa deportiva"
+                class="productos-img">
+            <button class="fav-btn active" aria-label="Añadir a favoritos">
+                <img src="storage/img/CorazonIcon.png" alt="favorito activo">
+            </button>
+        </div>
+        <h4>Modern Light Clothes</h4>
+        <h6>T-Shirt</h6>
+        <ul class="precio-calificacion">
+            <li><strong>$212.99</strong></li>
+            <li>
+                <img src="storage/img/estrellaRopa.png" alt="estrella" class="star-icon">
+                5.0
+            </li>
+        </ul>
+    </article>
+
+    <a href="views/detail.html" class="product-link">
+    <article class="product-card">
+        <div class="card-img-wrap">
+            <img 
+                src="storage/img/LibraryProduct2.png"
+                alt="chica con vestido negro"
+                class="productos-img">
+            <button class="fav-btn active" aria-label="Añadir a favoritos">
+                <img src="storage/img/CorazonIcon.png" alt="favorito activo">
+            </button>
+        </div>
+        <h4>Light Dress Bless</h4>
+        <h6>Dress modern</h6>
+        <ul class="precio-calificacion">
+            <li><strong>$162.99</strong></li>
+            <li>
+                <img src="storage/img/estrellaRopa.png" alt="estrella" class="star-icon">
+                5.0
+            </li>
+        </ul>
+    </article>
+</a>
+
+    <article class="product-card">
+        <div class="card-img-wrap">
+            <img 
+                src="storage/img/LibraryProduct3.png"
+                alt="chica con gafas plateadas"
+                class="productos-img">
+            <button class="fav-btn" aria-label="Añadir a favoritos">
+                <img src="storage/img/CorazonIcon.png" alt="favorito">
+            </button>
+        </div>
+        <h4>Minimal Silver Look</h4>
+        <h6>Dress modern</h6>
+        <ul class="precio-calificacion">
+            <li><strong>$134.99</strong></li>
+            <li>
+                <img src="storage/img/estrellaRopa.png" alt="estrella" class="star-icon">
+                4.8
+            </li>
+        </ul>
+    </article>
+
+    <article class="product-card">
+        <div class="card-img-wrap">
+            <img 
+                src="storage/img/LibraryProduct4.png"
+                alt="chica con vestido amarillo"
+                class="productos-img">
+            <button class="fav-btn" aria-label="Añadir a favoritos">
+                <img src="storage/img/CorazonIcon.png" alt="favorito">
+            </button>
+        </div>
+        <h4>Yellow Summer Dress</h4>
+        <h6>Dress modern</h6>
+        <ul class="precio-calificacion">
+            <li><strong>$148.00</strong></li>
+            <li>
+                <img src="storage/img/estrellaRopa.png" alt="estrella" class="star-icon">
+                4.9
+            </li>
+        </ul>
+    </article>
+
+</section>
+
+<nav class="bottom-nav">
+    <button class="nav-btn active" aria-label="Inicio">
+        <img src="storage/img/CasaIcon.png" alt="inicio">
+    </button>
+    <button class="nav-btn" aria-label="Carrito">
+        <img src="storage/img/BolsoIcon.png" alt="carrito">
+        <span class="nav-badge"></span>
+    </button>
+    <button class="nav-btn" aria-label="Favoritos">
+        <img src="storage/img/HeartIcon.png" alt="favoritos">
+    </button>
+    <button class="nav-btn" aria-label="Perfil">
+        <img src="storage/img/CuentaIcon.png" alt="perfil">
+    </button>
+</nav>
+
+</body>
+</html>

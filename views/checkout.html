@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+
+<div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+        <img src="../storage/img/Mobile_Signal.png" alt="señal">
+        <img src="../storage/img/Wifi.png" alt="wifi">
+        <img src="../storage/img/Battery.png" alt="batería">
+    </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <a href="../index.html" class="circle-btn">
+        <img src="../storage/img/IzqFlechaIcon.png" alt="atrás">
+    </a>
+    <h1>Checkout</h1>
+    <button class="circle-btn">
+        <img src="../storage/img/MenuIcon.png" alt="menú">
+    </button>
+</div>
+
+<!-- PRODUCTOS -->
+<section class="cart-items">
+
+    <div class="cart-item">
+        <img src="../storage/img/LibraryProduct1.png" alt="Modern light clothes" class="cart-img">
+        <div class="cart-info">
+            <div class="cart-top">
+                <div>
+                    <h4>Modern light clothes</h4>
+                    <p>Dress modern</p>
+                </div>
+                <button class="three-dots">
+                    <img src="../storage/img/3PointsIcon.png" alt="opciones">
+                </button>
+            </div>
+            <div class="cart-bottom">
+                <strong>$212.99</strong>
+                <div class="qty">
+                    <button class="qty-btn" onclick="cambiar(1,-1)">−</button>
+                    <span id="qty1">4</span>
+                    <button class="qty-btn" onclick="cambiar(1,1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-item">
+        <img src="../storage/img/LibraryProduct2.png" alt="Modern light clothes" class="cart-img">
+        <div class="cart-info">
+            <div class="cart-top">
+                <div>
+                    <h4>Modern light clothes</h4>
+                    <p>Dress modern</p>
+                </div>
+                <button class="three-dots">
+                    <img src="../storage/img/3PointsIcon.png" alt="opciones">
+                </button>
+            </div>
+            <div class="cart-bottom">
+                <strong>$162.99</strong>
+                <div class="qty">
+                    <button class="qty-btn" onclick="cambiar(2,-1)">−</button>
+                    <span id="qty2">1</span>
+                    <button class="qty-btn" onclick="cambiar(2,1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- SHIPPING -->
+<section class="shipping">
+    <h3>Shipping Information</h3>
+    <div class="payment-card">
+        <div class="payment-left">
+            <div class="visa-badge">VISA</div>
+            <span>**** **** **** 2143</span>
+        </div>
+        <button class="chevron-btn">
+            <img src="../storage/img/AbaFlechaIcon.png" alt="abrir">
+        </button>
+    </div>
+</section>
+
+<!-- RESUMEN -->
+<section class="resumen">
+    <div class="resumen-row">
+        <span>Total (<span id="totalItems">9</span> items)</span>
+        <strong id="totalPrice">$1,014.95</strong>
+    </div>
+    <div class="resumen-row">
+        <span>Shipping Fee</span>
+        <strong>$.0.00</strong>
+    </div>
+    <div class="resumen-row">
+        <span>Discount</span>
+        <strong>$.0.00</strong>
+    </div>
+    <div class="divider"></div>
+    <div class="resumen-row total">
+        <span>Sub Total</span>
+        <strong id="subTotal">$1,014.95</strong>
+    </div>
+</section>
+
+<!-- BOTÓN PAGAR -->
+<div class="pay-bar">
+    <button class="btn-pay" onclick="abrirModal()">Pay</button>
+</div>
+
+<!-- MODAL CONFIRMACIÓN -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-sheet">
+        <div class="modal-icon">✓</div>
+        <h2>¡Compra Realizada!</h2>
+        <p>Tu pedido ha sido confirmado exitosamente.</p>
+        <a href="../index.html" class="btn-pay">Volver al Inicio</a>
+    </div>
+</div>
+
+<script>
+    const PRECIO1 = 212.99;
+    const PRECIO2 = 162.99;
+    let q1 = 4, q2 = 1;
+
+    function cambiar(item, d) {
+        if (item === 1) {
+            q1 = Math.max(1, q1 + d);
+            document.getElementById('qty1').textContent = q1;
+        } else {
+            q2 = Math.max(1, q2 + d);
+            document.getElementById('qty2').textContent = q2;
+        }
+        actualizar();
+    }
+
+    function actualizar() {
+        const total = (PRECIO1 * q1 + PRECIO2 * q2).toFixed(2);
+        const items = q1 + q2;
+        document.getElementById('totalItems').textContent = items;
+        document.getElementById('totalPrice').textContent = '$' + total;
+        document.getElementById('subTotal').textContent = '$' + total;
+    }
+
+    function abrirModal() {
+        document.getElementById('modal').classList.add('show');
+    }
+</script>
+<!-- Barra inferior del celular -->
+<div class="home-bar"></div>
+</body>
+</html>

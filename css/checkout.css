@@ -1,0 +1,413 @@
+/* para que el padding y border no arruinen el tamaño */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* fondo blanco para la página de checkout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #1A1A2E;
+    max-width: 390px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 100px;
+}
+
+/* barrita de estado arriba del celular */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-icons img {
+    width: 16px;
+    height: 16px;
+}
+
+/* barra de navegación con título y botones de volver y menú */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 20px;
+    margin-top: 35px;
+}
+
+.top-bar h1 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* botón circular con borde suave */
+.circle-btn {
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: 1.5px solid #E0E0E8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.circle-btn img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0);
+}
+
+/* lista de productos en el carrito */
+.cart-items {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 24px;
+}
+
+/* cada producto tiene línea separadora abajo */
+.cart-item {
+    display: flex;
+    gap: 14px;
+    background: #ffffff;
+    border-radius: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #E0E0E8;
+}
+
+/* foto del producto pequeña y redondeada */
+.cart-img {
+    width: 80px;
+    height: 90px;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+    flex-shrink: 0;
+}
+
+/* info del producto ocupa el espacio restante */
+.cart-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* nombre y tres puntitos en la misma fila */
+.cart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.cart-top h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.cart-top p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* botón de opciones sin fondo */
+.three-dots {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.three-dots img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0);
+}
+
+/* precio y cantidad en la misma fila */
+.cart-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-bottom strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* control de cantidad igual al del detail */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #E0E0E8;
+    background: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1A1A2E;
+}
+
+.qty span {
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 16px;
+    text-align: center;
+}
+
+/* sección de información de envío */
+.shipping {
+    padding: 24px 20px 20px;
+}
+
+.shipping h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* tarjeta gris con la info de la visa */
+.payment-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F7F7F9;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.payment-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* badge azul oscuro de VISA */
+.visa-badge {
+    background: #1A1F71;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+    padding: 5px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+.payment-left span {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* flechita para desplegar más opciones de pago */
+.chevron-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.chevron-btn img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0);
+}
+
+/* resumen de costos con cada fila separada */
+.resumen {
+    padding: 0 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* cada fila del resumen en gris */
+.resumen-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #888;
+}
+
+.resumen-row strong {
+    color: #1A1A2E;
+    font-weight: 600;
+}
+
+/* línea divisora antes del subtotal */
+.divider {
+    height: 1px;
+    background: #E0E0E8;
+    margin: 4px 0;
+}
+
+.resumen-row.total span {
+    font-size: 14px;
+    font-weight: 400;
+    color: #888;
+}
+
+/* subtotal más grande y en negro */
+.resumen-row.total strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A1A2E;
+}
+
+/* botón de pagar debajo del resumen */
+.pay-bar {
+    padding: 0 20px 16px;
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* botón negro en forma de píldora */
+.btn-pay {
+    width: 100%;
+    padding: 18px;
+    background: #1A1A2E;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+/* fondo oscuro semitransparente detrás del modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: flex-end;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+/* cuando se activa el modal aparece suavemente */
+.modal-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* hoja que sube desde abajo con la confirmación */
+.modal-sheet {
+    background: #ffffff;
+    border-radius: 24px 24px 0 0;
+    padding: 32px 24px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* círculo verde con el check de confirmación */
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    background: #E8F5E9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #2E7D32;
+    margin-bottom: 8px;
+}
+
+.modal-sheet h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.modal-sheet p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 16px;
+}
+
+/* barrita negra de inicio abajo del celular */
+.home-bar {
+    width: 120px;
+    height: 4px;
+    background: #1A1A2E;
+    border-radius: 999px;
+    margin: 16px auto 8px;
+}
+@media (min-width: 768px) {
+    body {
+        max-width: 768px;
+        padding-bottom: 40px;
+    }
+
+    .status-bar { display: none; }
+
+    .top-bar { margin-top: 10px; }
+
+    .cart-items { padding: 0 30px; }
+
+    .shipping { padding: 24px 30px 20px; }
+
+    .resumen { padding: 0 30px 24px; }
+
+    .pay-bar { padding: 0 30px 24px; }
+}
+
+@media (min-width: 1024px) {
+    body {
+        max-width: 1000px;
+        padding-bottom: 40px;
+    }
+
+    .status-bar { display: none; }
+
+    .top-bar { margin-top: 0; padding: 30px 40px; }
+
+    .cart-items { padding: 0 40px; }
+
+    .shipping { padding: 24px 40px 20px; }
+
+    .resumen { padding: 0 40px 24px; }
+
+    .pay-bar { padding: 0 40px 24px; }
+
+    .home-bar { display: none; }
+}

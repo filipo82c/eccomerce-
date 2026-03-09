@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail</title>
+    <link rel="stylesheet" href="../css/detail.css">
+</head>
+<body>
+
+<div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+        <img src="../storage/img/Mobile_Signal.png" alt="señal">
+        <img src="../storage/img/Wifi.png" alt="wifi">
+        <img src="../storage/img/Battery.png" alt="batería">
+    </div>
+</div>
+
+
+<section class="hero">
+    <img 
+        src="../storage/img/LibraryProduct2.png" 
+        alt="Light Dress Bless"
+        class="hero-img">
+    
+    <div class="hero-btns">
+        <a href="../index.html" class="circle-btn">
+            <img src="../storage/img/IzqFlechaIcon.png" alt="atrás">
+        </a>
+        <button class="circle-btn active">
+            <img src="../storage/img/CorazonIcon.png" alt="favorito">
+        </button>
+    </div>
+</section>
+
+<!-- informacion del producto -->
+<section class="info">
+
+    <div class="info-top">
+        <h1>Light Dress Bless</h1>
+        <div class="qty">
+            <button class="qty-btn" onclick="cambiarCantidad(-1)">−</button>
+            <span id="cantidad">1</span>
+            <button class="qty-btn" onclick="cambiarCantidad(1)">+</button>
+        </div>
+    </div>
+
+    <div class="rating">
+        <img src="../storage/img/estrellaRopa.png" alt="estrella" class="star-icon">
+        <span class="rating-num">5.0</span>
+        <span class="rating-reviews">(7,932 reviews)</span>
+    </div>
+
+    <p class="descripcion">
+        Its simple and elegant shape makes it perfect for 
+        those of you who like you who want minimalist 
+        clothes <strong>Read More. . .</strong>
+    </p>
+
+    <!-- talla y color -->
+    <div class="opciones">
+        <div class="opcion-grupo">
+            <h6>Choose Size</h6>
+            <div class="tallas">
+                <button class="talla-btn">S</button>
+                <button class="talla-btn">M</button>
+                <button class="talla-btn active">L</button>
+                <button class="talla-btn">XL</button>
+            </div>
+        </div>
+
+        <div class="opcion-grupo">
+            <h6>Color</h6>
+            <div class="colores">
+                <button class="color-btn" style="background: #9E9E9E;"></button>
+                <button class="color-btn" style="background: #616161;"></button>
+                <button class="color-btn active" style="background: #212121;"></button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- boton de compra -->
+<button class="btn-comprar" onclick="window.location.href='../views/checkout.html'">
+    <img src="../storage/img/CarritoIcon.png" alt="carrito">
+    Add to Cart | <span id="precio">$162.99</span>
+    <span class="precio-old">$190.99</span>
+</button>
+
+<script>
+    const BASE = 162.99;
+    let cantidad = 1;
+
+    function cambiarCantidad(d) {
+        cantidad = Math.max(1, cantidad + d);
+        document.getElementById('cantidad').textContent = cantidad;
+        document.getElementById('precio').textContent = '$' + (BASE * cantidad).toFixed(2);
+    }
+
+    document.querySelectorAll('.talla-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('.color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+<!-- Barra inferior del celular -->
+<div class="home-bar"></div>
+</body>
+</html>
